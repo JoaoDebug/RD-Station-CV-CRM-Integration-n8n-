@@ -1,0 +1,3268 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "URL_FAKE",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        10816,
+        7808
+      ],
+      "id": "6388a5c7-3413-4d6b-8850-043ab9a3f542",
+      "name": "Webhook2",
+      "webhookId": "2daaeed2-db51-4c47-bb73-1a7810da4de5"
+    },
+    {
+      "parameters": {
+        "content": "## Webhook \n**Receberá os leads vindo do Rd Station**",
+        "height": 236,
+        "width": 264,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        10800,
+        7712
+      ],
+      "typeVersion": 1,
+      "id": "64471556-4ade-4630-a8b5-837352d1076b",
+      "name": "Sticky Note54"
+    },
+    {
+      "parameters": {
+        "content": "## if número\n**Verifica se existe número**",
+        "height": 220,
+        "width": 200,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        15824,
+        8176
+      ],
+      "typeVersion": 1,
+      "id": "489aeb63-a7df-49db-bc95-00d168300877",
+      "name": "Sticky Note55"
+    },
+    {
+      "parameters": {
+        "content": "## Post HTTP\n**Atualizamos os dados para o Lead**",
+        "height": 236,
+        "width": 280,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        19104,
+        8496
+      ],
+      "typeVersion": 1,
+      "id": "b223c6bc-7d1c-4191-a5d9-4a14756cc456",
+      "name": "Sticky Note56"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c29240f0-1a61-46f1-aa4c-2b993fe44859",
+              "name": "nome",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].name }}",
+              "type": "string"
+            },
+            {
+              "id": "40593e98-c598-4794-b49f-83693128dda6",
+              "name": "email",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].email }}",
+              "type": "string"
+            },
+            {
+              "id": "e6213b01-c24f-482c-a53f-aca92a9f8694",
+              "name": "telefone",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].last_conversion.content.telefone }}",
+              "type": "string"
+            },
+            {
+              "id": "ff4c1435-71ad-4fec-8276-2a563905af08",
+              "name": "telefone2",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].last_conversion.content.phone_lead }}",
+              "type": "string"
+            },
+            {
+              "id": "08390225-4923-4171-893f-d34395f4d6fd",
+              "name": "telefone3",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].personal_phone }}",
+              "type": "string"
+            },
+            {
+              "id": "a69dd6cf-992a-4235-b4ca-4590fbb04a49",
+              "name": "telefone4",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].mobile_phone }}",
+              "type": "string"
+            },
+            {
+              "id": "dd2d70fc-3a31-4a36-9d2e-45c486b6e450",
+              "name": "telefone5",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].first_conversion.content.telefone }}",
+              "type": "string"
+            },
+            {
+              "id": "9246284a-0196-49b4-a6e2-f40388b82f84",
+              "name": "telefone6",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].first_conversion.content.phone_lead }}",
+              "type": "string"
+            },
+            {
+              "id": "0c453bea-37f9-488b-935f-70b9e10581ff",
+              "name": "Produto",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].last_conversion.content.identificador }}",
+              "type": "string"
+            },
+            {
+              "id": "57724039-d894-4936-9777-70ab6ca4a03d",
+              "name": "Origem",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].last_conversion.source }}",
+              "type": "string"
+            },
+            {
+              "id": "e57d71cf-66f2-4759-be4a-6a9c8af3859e",
+              "name": "Tags",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].tags }}",
+              "type": "string"
+            },
+            {
+              "id": "60e1141a-412e-4695-b6a3-77c64506354e",
+              "name": "primeiraOrigem",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].last_conversion.conversion_origin.source }}",
+              "type": "string"
+            },
+            {
+              "id": "23f07def-ff05-405a-be75-919382861453",
+              "name": "tipoOrigem",
+              "value": "={{ $('JSON -object1').item.json.body.leads[0].last_conversion.conversion_origin.channel }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        13648,
+        8448
+      ],
+      "id": "5ed1da02-6dac-44af-b8d5-a3f2dd87fb44",
+      "name": "Filtragem1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://alfarealty.cvcrm.com.br/api/v1/comercial/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "gestao@waveconnection.com.br"
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "TOKEN_FAKE"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"permitir_alteracao\": true,\n    \"email\": \"{{ $('Filtragem1').item.json.email }}\",\n    \"telefone\": \"{{ $('if número1').item.json.numero }}\",\n    \"tags\": {{ $('Filtragem1').item.json.Tags }},\n    \"idempreendimento\": {{ $('ID EMPREENDIMENTO1').item.json.b }},\n    \"origem\": \"{{ $('Primeira Origem1').item.json.primeiro }}\",\n    \"midia\": \"{{ $('Tradutor1').item.json.tipoOrigem }}\",\n    \"conversao\": \"{{ $('Filtragem1').item.json.Produto }}\",\n    \"converter\": true\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        19200,
+        8576
+      ],
+      "id": "74003f96-36ef-4695-abea-f93826df7ebb",
+      "name": "Att post4",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "content": "## Tempo\n**Adicionei um tempo para não exceder a API**",
+        "height": 236,
+        "width": 232,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        18096,
+        8192
+      ],
+      "typeVersion": 1,
+      "id": "b48d3b3c-021d-470b-8166-145fe5ecb2f9",
+      "name": "Sticky Note57"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        18176,
+        8288
+      ],
+      "id": "4922f09a-8053-4b06-8d00-f7cb75cb1bb8",
+      "name": "Wait2",
+      "webhookId": "654bc77d-6146-4268-942b-474b4f342188"
+    },
+    {
+      "parameters": {
+        "content": "## Filtrar\n**Aqui se filtra somente os dados necessários**",
+        "height": 236,
+        "width": 264,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        13568,
+        8368
+      ],
+      "typeVersion": 1,
+      "id": "29886eb8-6f0f-4f02-9d63-6c375766d8ad",
+      "name": "Sticky Note58"
+    },
+    {
+      "parameters": {
+        "jsCode": "let numerocel1 = $('Filtragem1').first().json.telefone\nlet numerocel2 = $('Filtragem1').first().json.telefone2\nlet numerocel3 = $('Filtragem1').first().json.telefone3\nlet numerocel4 = $('Filtragem1').first().json.telefone4\nlet numerocel5 = $('Filtragem1').first().json.telefone5\nlet numerocel6 = $('Filtragem1').first().json.telefone6\n\nif (numerocel1 != null && numerocel1 != \"nan\") {\n  number = numerocel1\n} else if (numerocel2 != null && numerocel2 != \"nan\") {\n  number = numerocel2\n} else if (numerocel3 != null && numerocel3 != \"nan\") {\n  number = numerocel3\n} else if (numerocel4 != null && numerocel4 != \"nan\") {\n  number = numerocel4\n} else if (numerocel5 != null && numerocel5 != \"nan\"){\n  number = numerocel5\n} else {\n  number = numerocel6\n}\n\nreturn [\n  {\n    json: {\n      numero: number\n    }\n  }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        15888,
+        8256
+      ],
+      "id": "a9f07254-96e3-463a-bf93-3d162dc4e10a",
+      "name": "if número1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://alfarealty.cvcrm.com.br/api/v1/comercial/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "gestao@waveconnection.com.br"
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "TOKEN_FAKE"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"nome\": \"{{ $('Filtragem1').item.json.nome }}\",\n    \"email\": \"{{ $('Filtragem1').item.json.email }}\",\n    \"telefone\": \"{{ $('if número1').item.json.numero }}\",\n    \"idempreendimento\": {{ $('ID EMPREENDIMENTO1').item.json.b }},\n    \"origem\": \"{{ $('Primeira Origem1').item.json.primeiro }}\",\n    \"midia\": \"{{ $('Tradutor1').item.json.tipoOrigem }}\",\n    \"conversao\": \"{{ $('Filtragem1').item.json.Produto }}\",\n    \"converter\": true\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        19200,
+        9344
+      ],
+      "id": "8b4661c8-6e13-4c87-ba13-69ca8c05ac11",
+      "name": "Att post5",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "content": "## Verifica lead\n**Verifica se cliente existe por email**",
+        "height": 236,
+        "width": 280,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        17792,
+        8192
+      ],
+      "typeVersion": 1,
+      "id": "9ec46d4d-ed3e-4149-81ac-52a8d868b764",
+      "name": "Sticky Note59"
+    },
+    {
+      "parameters": {
+        "content": "## Verifica lead\n**Verifica se cliente existe por telefone**",
+        "height": 236,
+        "width": 280,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        17792,
+        8448
+      ],
+      "typeVersion": 1,
+      "id": "57439328-9fed-4a84-8d27-627c8c89020c",
+      "name": "Sticky Note60"
+    },
+    {
+      "parameters": {
+        "content": "## Tempo\n**Adicionei um tempo para não exceder a API**",
+        "height": 236,
+        "width": 232,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        18096,
+        8448
+      ],
+      "typeVersion": 1,
+      "id": "a5a6aeee-e14c-4606-97d0-6a657b549a32",
+      "name": "Sticky Note61"
+    },
+    {
+      "parameters": {
+        "content": "## Post HTTP\n**Criamos um novo Lead sem tag**",
+        "height": 236,
+        "width": 280,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        19104,
+        9264
+      ],
+      "typeVersion": 1,
+      "id": "03ef6a68-376f-4436-8eff-352d9df282aa",
+      "name": "Sticky Note62"
+    },
+    {
+      "parameters": {
+        "url": "https://alfarealty.cvcrm.com.br/api/v1/comercial/leads",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "={{ $('Filtragem1').item.json.email }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "gestao@waveconnection.com.br"
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "TOKEN_FAKE"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        17872,
+        8272
+      ],
+      "id": "06e71515-54ca-47a9-bc96-c712c4d08cd5",
+      "name": "Get lead email1",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://alfarealty.cvcrm.com.br/api/v1/comercial/leads",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "telefone",
+              "value": "={{ $('if número1').item.json.numero }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "gestao@waveconnection.com.br"
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "TOKEN_FAKE"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        17872,
+        8528
+      ],
+      "id": "6ff1c122-bdf4-4a6f-8d4f-858e6cfee70e",
+      "name": "Get lead telefone1",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Trata a origem\n**Faz o tratamento da origem quando não tem**",
+        "height": 220,
+        "width": 280,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        15232,
+        8192
+      ],
+      "typeVersion": 1,
+      "id": "a5f222dd-e1e2-4f58-8fbb-9ba663338314",
+      "name": "Sticky Note63"
+    },
+    {
+      "parameters": {
+        "jsCode": "let origem = $('Filtragem1').first().json.Origem || \"\";\n\n// Normalização total (remove acentos, lowercase, etc)\norigem = origem\n  .toString()\n  .normalize(\"NFD\")\n  .replace(/[\\u0300-\\u036f]/g, \"\")\n  .toLowerCase();\n\nlet resultado;\n\n// ALFAREALTY\nif (\n  /alfarealty|internit|alfa[-_ ]?realty|alfarealty\\.com|alfarealty\\.com\\.br/.test(origem)\n) {\n  resultado = \"alfarealty.com.br\";\n\n// FACEBOOK / META\n} else if (\n  /facebook|fb|meta|facebook\\.com/.test(origem)\n) {\n  resultado = \"Facebook\";\n\n// GOOGLE\n} else if (\n  /google|gogle|googleads|google\\.com/.test(origem)\n) {\n  resultado = \"Google\";\n\n// OUTROS\n} else {\n  resultado = \"Outros\";\n}\n\nreturn [\n  {\n    json: {\n      origem_normalizada: resultado\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        15328,
+        8272
+      ],
+      "id": "1e14192f-16ff-4c89-a971-2472fb0f25bc",
+      "name": "Tratar origem1"
+    },
+    {
+      "parameters": {
+        "jsCode": "let po = $('Filtragem1').first().json.primeiraOrigem || \"\";\n\n// Normaliza texto: remove acentos + lowercase + trim\npo = po\n  .toString()\n  .normalize(\"NFD\")\n  .replace(/[\\u0300-\\u036f]/g, \"\")\n  .trim()\n  .toLowerCase();\n\nlet pof;\n\n// TD\nif (/(direct|uselink)/.test(po)) {\n  pof = \"TD\";\n\n// MP\n} else if (/facebook|face/.test(po)) {\n  pof = \"FB\";\n\n// BO\n} else if (/google|gogle/.test(po)) {\n  pof = \"GO\";\n\n} else if (/Instagram|insta/.test(po)) {\n  pof = \"IG\";\n  \n// Outros\n} else {\n  pof = \"OU\";\n}\n\nreturn [\n  {\n    json: {\n      primeiro: pof\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        14768,
+        8272
+      ],
+      "id": "0de87e2f-284b-40b3-88b5-0b97d0ae1ea5",
+      "name": "Primeira Origem1"
+    },
+    {
+      "parameters": {
+        "content": "## Primeira Origem\n**Adicionar a primeira origem**",
+        "height": 220,
+        "width": 248,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        14688,
+        8192
+      ],
+      "typeVersion": 1,
+      "id": "adad08c3-0ba5-4d84-ad99-ee679e5f4f02",
+      "name": "Sticky Note64"
+    },
+    {
+      "parameters": {
+        "content": "## Post HTTP tag\n**Criamos um novo Lead com tag**",
+        "height": 236,
+        "width": 280,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        19104,
+        9008
+      ],
+      "typeVersion": 1,
+      "id": "24e3597b-21a2-47e8-a1dd-57adb1e6c9df",
+      "name": "Sticky Note65"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://alfarealty.cvcrm.com.br/api/v1/comercial/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "gestao@waveconnection.com.br"
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "TOKEN_FAKE"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"nome\": \"{{ $('Filtragem1').item.json.nome }}\",\n    \"email\": \"{{ $('Filtragem1').item.json.email }}\",\n    \"telefone\": \"{{ $('if número1').item.json.numero }}\",\n    \"tags\": {{ $('Filtragem1').item.json.Tags }},\n    \"idempreendimento\": {{ $('ID EMPREENDIMENTO1').item.json.b }},\n    \"origem\": \"{{ $('Primeira Origem1').item.json.primeiro }}\",\n    \"midia\": \"{{ $('Tradutor1').item.json.tipoOrigem }}\",\n    \"conversao\": \"{{ $('Filtragem1').item.json.Produto }}\",\n    \"converter\": true\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        19200,
+        9088
+      ],
+      "id": "6a894dd0-7ea8-4077-b06b-e738d9f0c46f",
+      "name": "Att post6",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "let tag = $('Filtragem1').first().json.Tags\n\nif (tag == null) {\n  ap = 1\n} else {\n  ap = 0\n}\n\n\nreturn [\n  {\n    json: {\n      resultag: ap\n    }\n  }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        18480,
+        8528
+      ],
+      "id": "1599bbba-40b1-4a98-b4b9-281eb8bef357",
+      "name": "Verifica Tag2"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.resultag }}",
+                    "rightValue": 0,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "7550139f-b87d-4ef7-83ae-31194f9aca3f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "tem tag"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1f34debd-2e30-4cb1-9cbf-04f3be9074ae",
+                    "leftValue": "={{ $json.resultag }}",
+                    "rightValue": 1,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sem tag"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        18736,
+        8528
+      ],
+      "id": "7e932835-6eca-4a50-b52b-290933d0cb34",
+      "name": "Verifica caminho tag2"
+    },
+    {
+      "parameters": {
+        "content": "## Verifica tag\n**Verifica se existe tag**",
+        "height": 236,
+        "width": 200,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        18432,
+        8432
+      ],
+      "typeVersion": 1,
+      "id": "298b1f54-027f-42c6-bd20-d1821a4c0879",
+      "name": "Sticky Note66"
+    },
+    {
+      "parameters": {
+        "content": "## Direciona tag\n**Direciona o caminho para quem tem tag ou não**",
+        "height": 236,
+        "width": 264,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        18656,
+        8432
+      ],
+      "typeVersion": 1,
+      "id": "ee5a35a7-f7cb-4987-b8fa-198e74028469",
+      "name": "Sticky Note67"
+    },
+    {
+      "parameters": {
+        "content": "## Regex empreendimento\n**Script de regex para verificar qual o ID do empreendimento com switch case**",
+        "height": 236,
+        "width": 328,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        16336,
+        8288
+      ],
+      "typeVersion": 1,
+      "id": "3aa6ba52-b009-45c5-8b50-1b3d32acc133",
+      "name": "Sticky Note68"
+    },
+    {
+      "parameters": {
+        "jsCode": "// String de entrada\nconst texto = $('Filtragem1').first().json.Produto;\n\n// Função para normalizar texto\nconst normalizar = (str) =>\n  str\n    .normalize(\"NFD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\") // remove acentos\n    .replace(/ç/g, \"c\")              // converte ç para c\n    .toLowerCase()\n    .replace(/[\\s\\-_]+/g, \"\");       // remove espaços, hífens e underlines\n\n// Normaliza o texto recebido\nconst textoNormalizado = normalizar(texto);\n\n// Mapeamento das palavras e IDs\nconst mapa = [\n  { nome: \"brunello\", id: 6 },\n  { nome: \"noon higienopolis\", id: 9 },\n  { nome: \"padua\", id: 11 },\n  { nome: \"noon alto de pinheiros\", id: 8 },\n  { nome: \"180 fidalga\", id: 3 },\n  { nome: \"840 alianca\", id: 4 },\n  { nome: \"lux\", id: 7 },\n  { nome: \"blues perdizes\", id: 5 },\n  { nome: \"noon vila madalena\", id: 10 },\n  { nome: \"lignea\", id: 13 },\n  { nome: \"alma mater\", id: 15},\n  { nome: \"ipiranga\", id: 15}\n];\n\nlet idEncontrado = null;\n\n// Verifica se o texto contém alguma das palavras\nfor (const item of mapa) {\n  const nomeNormalizado = normalizar(item.nome);\n  const partes = nomeNormalizado.split(/(\\d+|[a-z]+)/g).filter(Boolean); // divide em partes\n\n  // se o texto incluir TODAS as partes do nome, ou ao menos uma parte significativa\n  if (partes.some(parte => textoNormalizado.includes(parte))) {\n    idEncontrado = item.id;\n    break;\n  }\n}\n\nif (idEncontrado == null) {\n  switch (texto) {\n  case \"[DS] 180 Fidalga - Set.2025\":\n  case \"180-fidalga-vila-madalena-teste-internit\":\n  case \"[DS] 180 Fidalga - Sem Perguntas - Out.25\":\n  case \"[DS] 180 Fidalga - Out.2025\":\n  case \"ONE | 180Fidalga - Mai. 26\":\n    idEncontrado = 3\n    break\n  case \"uselink-meta-840-aliança-2024\":\n  case \"alianca-liberal-vila-leopoldina-teste-internit\":\n  case \"[DS] 840 Aliança - Sem Perguntas - Out.25\":\n  case \"[DS] 840 Aliança - Out.2025\":\n    idEncontrado = 4\n    break\n  case \"[DS] Blues Perdizes - Set.2025\":\n  case \"blues-perdizes-rd-teste-internit\":\n  case \"[DS] Blues Perdizes - Sem Perguntas - Out.25\":\n  case \"UL_FB_Blues_Crossroads_2022\":\n  case \"blues-perdizes-rd\":\n  case \"[DS] Blues Perdizes - Out.2025\":\n    idEncontrado = 5\n    break\n  case \"[DS] Brunello - Novas perguntas - Ago.2025\":\n  case \"chamanta-mooca-teste-internit\":\n  case \"[DS] Brunello - Sem Perguntas - Out.25\":\n  case \"uselink-meta-brunello-2024\":\n  case \"UL_FB_Brunello_2022_2\":\n  case \"[DS] Brunello - Out.2025\":\n  case \"FB Lead Ads - Mooca\":\n  case \"[DS] Brunello - Mai.26\":\n  case \"ONE | BRUNELLO - Mai. 26\":\n    idEncontrado = 6\n    break\n  case \"[DS] Lux - Set.2025\":\n  case \"lux-alto-da-lapa-teste-internit\":\n  case \"[DS] Lux - Sem Perguntas - Out.25\":\n  case \"uselink-meta-lux-2024\":\n  case \"lux-alto-da-lapa\":\n  case \"[DS] Lux -  Sem Perguntas - Out.25\":\n  case \"[DS] Lux - Out.2025\":\n  case \"ONE | LUX - Mai. 26\":\n    idEncontrado = 7\n    break\n  case \"[DS] Noon Alto de Pinheiros - Set.2025\":\n  case \"baoba-elisa-de-moraes-teste-internit\":\n  case \"[DS] Noon Alto de Pinheiros - Sem Perguntas - Out.25\":\n  case \"[GC]_FB_noon_alto_de_pinheiros_Alfa\":\n  case \"[DS] Noon Alto de Pinheiros - Out.2025\":\n  case \"FB LEAD ADS - Reserva - Ralph\":\n  case \"pagina-de-vendas-reserva-alto-de-pinheiros-teste-internit\":\n    idEncontrado = 8\n    break\n  case \"[DS] Noon Higienópolis - Set.2025\":\n  case \"noon-higienopolis-teste-internit\":\n  case \"[DS] Noon Higienópolis - Sem Perguntas - Out.25\":\n  case \" Leads atualizados | Importação\":\n  case \"Pesquisa / Pesquisa / Sem informação\":\n  case \"[DS] Noon Higienópolis - Out.2025\":\n  case \"uselink-search-noonhigienopolis-termos-abertos\":\n  case \"havva-ficha-site\":\n    idEncontrado = 9\n    break\n  case \"[GC]_FB_Noon_Vila_Madalena-LOCAÇÃO\":\n  case \"noon-vila-madalena-teste-internit\":\n    idEncontrado = 10\n    break\n  case \"[DS] Pádua - Set.2025\":\n  case \"padua-114-higenopolis-teste-internit\":\n  case \"uselink-meta-pádua-114-aberto\":\n  case \"[DS] Pádua - Sem Perguntas - Out.25\":\n  case \"Reserva - Convite Lançamento -grupo complementar\":\n  case \"uselink-meta-pádua-114-2024\":\n  case \"[DS] Pádua - Out.2025\":\n    idEncontrado = 11\n    break\n  case \"[DS] Lignea - Set.25\":\n  case \"lignea-rua-bahia-site\":\n  case \"[DS] Lignea - Mai.25\":\n  case \"[DS] Lignea - Jul.25-parceria\":\n  case \"lignea-rua-bahia-landing-page-performance-one-creative\":\n  case \"ONE | [LIGNEA] - Abril 26\":\n    idEncontrado = 13\n    break\n  case \"alma-mater-ficha-site\":\n  case \"ipiranga \":\n  case \"alma-mater-landing-page-performance\":\n    idEncontrado = 15\n  default:\n    idEncontrado = 0\n}\n}\n\n\nreturn [\n  {\n    json: {\n      idenc: idEncontrado\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        16384,
+        8384
+      ],
+      "id": "b1552f34-c090-473e-bc0f-15164d11cec3",
+      "name": "Regex/Switch1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.resultag }}",
+                    "rightValue": 0,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "id": "7550139f-b87d-4ef7-83ae-31194f9aca3f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "tem tag"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1f34debd-2e30-4cb1-9cbf-04f3be9074ae",
+                    "leftValue": "={{ $json.resultag }}",
+                    "rightValue": 1,
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "sem tag"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        18736,
+        8256
+      ],
+      "id": "728b3c34-136b-4c47-b486-7c60eaa2d77e",
+      "name": "Verifica caminho tag3"
+    },
+    {
+      "parameters": {
+        "jsCode": "let tag = $('Filtragem1').first().json.Tags\n\nif (tag == null) {\n  ap = 1\n} else {\n  ap = 0\n}\n\n\nreturn [\n  {\n    json: {\n      resultag: ap\n    }\n  }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        18480,
+        8256
+      ],
+      "id": "c80b232f-bce2-420d-8a92-0449bf8793b3",
+      "name": "Verifica Tag3"
+    },
+    {
+      "parameters": {
+        "content": "## Post HTTP\n**Atualizamos os dados para o Lead**",
+        "height": 236,
+        "width": 280,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        19104,
+        8752
+      ],
+      "typeVersion": 1,
+      "id": "77c3a0a8-b82c-460d-adc4-b0e36f701115",
+      "name": "Sticky Note69"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://alfarealty.cvcrm.com.br/api/v1/comercial/leads",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "gestao@waveconnection.com.br"
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "TOKEN_FAKE"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n    \"permitir_alteracao\": true,\n    \"email\": \"{{ $('Filtragem1').item.json.email }}\",\n    \"telefone\": \"{{ $('if número1').item.json.numero }}\",\n    \"idempreendimento\": {{ $('ID EMPREENDIMENTO1').item.json.b }},\n    \"origem\": \"{{ $('Primeira Origem1').item.json.primeiro }}\",\n    \"midia\": \"{{ $('Tradutor1').item.json.tipoOrigem }}\",\n    \"conversao\": \"{{ $('Filtragem1').item.json.Produto }}\",\n    \"converter\": true\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        19200,
+        8832
+      ],
+      "id": "b618d52f-8c98-4b7e-a9bc-31555033f8ae",
+      "name": "Att post7",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "let ini = $input.first().json[\"inicio rd > cv\"]\n\nini += 1\n\nreturn [\n  {\n    json: {\n      soma: ini\n    }\n  }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        13008,
+        8448
+      ],
+      "id": "4eb5f840-174f-4d2e-9eb6-d127a2fbba1c",
+      "name": "Soma +2"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        12896,
+        8448
+      ],
+      "id": "2aa85104-178d-49e8-88c5-31200ecec8ee",
+      "name": "Pega a linha4",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "condition": "eq",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "inicio rd > cv",
+              "fieldValue": "={{ $json.soma }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        13120,
+        8448
+      ],
+      "id": "ccd3e855-cf46-410b-bbb7-448480e435bb",
+      "name": "Atualiza o número3",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Contador inicial\n**Conta quantos leads chegaram do RD**",
+        "height": 268,
+        "width": 376,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        12864,
+        8336
+      ],
+      "typeVersion": 1,
+      "id": "c9707f56-2a31-4153-9491-db67db164c89",
+      "name": "Sticky Note70"
+    },
+    {
+      "parameters": {
+        "jsCode": "let fin = $input.first().json[\"final rd > cv\"]\n\nfin += 1\n\nreturn [\n  {\n    json: {\n      soma: fin\n    }\n  }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        20224,
+        8736
+      ],
+      "id": "033a2cb4-0d69-4ec3-af40-ad72c0dd330a",
+      "name": "Soma +3"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        20224,
+        8592
+      ],
+      "id": "fdfaddc5-a010-4955-b4a1-3a23534a8fe9",
+      "name": "Pega a linha6",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "condition": "eq",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "final rd > cv",
+              "fieldValue": "={{ $json.soma }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        20224,
+        8864
+      ],
+      "id": "adad861a-a806-4ee6-bf94-8f22f14f0b1b",
+      "name": "Atualiza o número5",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Contador final\n**Conta quantos leads foram para o CV**",
+        "height": 640,
+        "width": 280,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20144,
+        8384
+      ],
+      "typeVersion": 1,
+      "id": "a63ed83c-ab69-4305-b710-128c76ebca90",
+      "name": "Sticky Note71"
+    },
+    {
+      "parameters": {
+        "content": "## Verifica tag\n**Verifica se existe tag**",
+        "height": 252,
+        "width": 200,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        18432,
+        8160
+      ],
+      "typeVersion": 1,
+      "id": "a6fa1f35-3132-4836-b621-e132e44a16e0",
+      "name": "Sticky Note72"
+    },
+    {
+      "parameters": {
+        "content": "## Direciona tag\n**Direciona o caminho para quem tem tag ou não**",
+        "height": 252,
+        "width": 264,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        18656,
+        8160
+      ],
+      "typeVersion": 1,
+      "id": "e9301a56-5fcb-479a-b2bb-8f4348b03b07",
+      "name": "Sticky Note73"
+    },
+    {
+      "parameters": {
+        "amount": 1
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        20224,
+        8464
+      ],
+      "id": "4e449592-cbf8-4f1a-93f3-9e2a9395f951",
+      "name": "Wait4",
+      "webhookId": "460ad80a-8316-46b1-8998-1f2f87486780"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        20624,
+        8240
+      ],
+      "id": "9d5ee6ae-778b-4982-a931-4d9f34c3d956",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=----Alfa Realty RD > CV > RD----------------------\nData:  {{ $json.data_formatada }}\n\nEntrada RD: {{ $('Pega a linha7').item.json[\"entrada rd\"] }}\nRd: {{ $('Pega a linha7').item.json[\"inicio rd > cv\"] }}\nCv: {{ $('Pega a linha7').item.json[\"final rd > cv\"] }}\n\nCv: {{ $('Pega a linha7').item.json[\"inicio cv > rd\"] }}\nRd: {{ $('Pega a linha7').item.json[\"final cv > rd\"] }}\n---------------------------------------------",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        21072,
+        8240
+      ],
+      "id": "703b4fe8-c9ad-476f-909f-4a9e1fb8d9e7",
+      "name": "Discord1",
+      "webhookId": "fb00cf0e-3444-4b54-b2b6-f0f301c49131",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "aoRAE9KjbTDApTxS",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        20736,
+        8240
+      ],
+      "id": "c56c2b1a-0bca-4b90-be4a-a6afe17aaceb",
+      "name": "Pega a linha7",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dateTime",
+      "typeVersion": 2,
+      "position": [
+        20848,
+        8240
+      ],
+      "id": "1e8fea4c-b5db-4846-8169-7dc63beb8fb6",
+      "name": "Date & Time1"
+    },
+    {
+      "parameters": {
+        "jsCode": "let dataOriginal = $input.first().json.currentDate || \"\";\n\n// Cria objeto Date\nconst data = new Date(dataOriginal);\n\n// Formata para padrão brasileiro\nconst dataFormatada =\n  String(data.getDate()).padStart(2, \"0\") + \"/\" +\n  String(data.getMonth() + 1).padStart(2, \"0\") + \"/\" +\n  data.getFullYear() + \" \" +\n  String(data.getHours()).padStart(2, \"0\") + \":\" +\n  String(data.getMinutes()).padStart(2, \"0\") + \":\" +\n  String(data.getSeconds()).padStart(2, \"0\");\n\nreturn [\n  {\n    json: {\n      data_formatada: dataFormatada\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        20960,
+        8240
+      ],
+      "id": "331d6b75-760e-462c-9470-3dbefc330fae",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "content": "## Enviar ao discord\n**Envia os dados ao discord**",
+        "height": 300,
+        "width": 588,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20608,
+        8160
+      ],
+      "typeVersion": 1,
+      "id": "3299da4a-7ec5-4611-8298-da0cbf80dd64",
+      "name": "Sticky Note74"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "URL_FAKE",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        10656,
+        6704
+      ],
+      "id": "b301a130-0959-42d5-9776-9c41e0354efc",
+      "name": "Webhook3",
+      "webhookId": "d392f1c2-e6d6-4491-ab9a-83e54044752b"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        10912,
+        6704
+      ],
+      "id": "fed17846-ce45-48d4-b7c0-1c2cbbee9fc5",
+      "name": "Pega a linha8",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "condition": "eq",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "entrada rd",
+              "fieldValue": "={{ $json.soma }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        11136,
+        6704
+      ],
+      "id": "19592768-9d03-4edd-8c4b-fbbd8cae5957",
+      "name": "Atualiza o número6",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let ini = $input.first().json[\"entrada rd\"]\n\nini += 1\n\nreturn [\n  {\n    json: {\n      soma: ini\n    }\n  }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        11024,
+        6704
+      ],
+      "id": "a1c39b8f-b4b9-44c6-be5e-a2abc4c6709c",
+      "name": "Somas +1"
+    },
+    {
+      "parameters": {
+        "content": "## Entrada RD\n**Leads que entram no RD Station**",
+        "height": 268,
+        "width": 616,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        10640,
+        6608
+      ],
+      "typeVersion": 1,
+      "id": "3693d5f1-80f1-4dd5-aeea-27631cb4f65c",
+      "name": "Sticky Note75"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pega o valor da sua variável original\nlet origem = $input.first().json.tipoOrigem;\n\n// Garante que o texto fique em letras minúsculas para facilitar a comparação, evitando erros\nlet origemFormatada = origem ? origem.toString().toLowerCase() : \"\";\n\n// Dicionário de tradução (você pode adicionar novos termos aqui conforme precisar)\nconst dicionario = {\n  \"social\": \"Redes Sociais\",\n  \"organic_search\": \"Busca Orgânica\",\n  \"organic search\": \"Busca Orgânica\",\n  \"paid_search\": \"Busca Paga\",\n  \"paid search\": \"Busca Paga\",\n  \"direct\": \"Tráfego Direto\",\n  \"email\": \"E-mail Marketing\",\n  \"referral\": \"Referência\",\n  \"unknown\": \"Desconhecido\",\n  \"display\": \"Rede de Display\",\n  \"other\": \"Outros\"\n};\n\n// Faz a substituição. Se o termo não estiver no dicionário, ele mantém a palavra original\nlet origemTraduzida = dicionario[origemFormatada] || origem;\n\n// Retorna a nova variável para o n8n\nreturn [\n  {\n    json: {\n      tipoOrigem: origemTraduzida\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        14208,
+        8256
+      ],
+      "id": "3b25bffe-8238-4b60-85ee-20b67fc41011",
+      "name": "Tradutor1"
+    },
+    {
+      "parameters": {
+        "content": "## Tradutor\n**Traduz a mídia**",
+        "height": 220,
+        "width": 184,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        14160,
+        8176
+      ],
+      "typeVersion": 1,
+      "id": "cd8bcc2f-53ca-4c04-b6b6-efb86d5bde86",
+      "name": "Sticky Note76"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "FnX2YJmlc8ReRq1H",
+          "mode": "list",
+          "cachedResultName": "Contador Alfa Realty",
+          "cachedResultUrl": "/projects/MwHlwplqQFWjR5oc/datatables/FnX2YJmlc8ReRq1H"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "JSON": "={{ $json.result }}",
+            "Valor": "AGUARDANDO"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "JSON",
+              "displayName": "JSON",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Valor",
+              "displayName": "Valor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        12384,
+        7664
+      ],
+      "id": "449b6171-206d-4f58-8955-81295720c7f2",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        10944,
+        7808
+      ],
+      "id": "8a7170d5-39a1-42d7-be9e-ec477a3b40b4",
+      "name": "Aggregate3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Receba a variável\nconst data = $input.first().json.data;\n\n// Converta o objeto inteiro para string JSON\nconst stringData = JSON.stringify(data);\n\n// Retorne no formato do n8n\nreturn [{ json: { result: stringData } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12224,
+        7664
+      ],
+      "id": "2209bc1a-aed4-4fdc-8564-c67153008e84",
+      "name": "JSON object1"
+    },
+    {
+      "parameters": {
+        "content": "## Entrada DB\n**Envia o JSON do lead para o DB do n8n**",
+        "height": 236,
+        "width": 392,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        12160,
+        7568
+      ],
+      "typeVersion": 1,
+      "id": "3d6d8efa-83d2-4a10-b110-eb1ca18a5b9f",
+      "name": "Sticky Note77"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FnX2YJmlc8ReRq1H",
+          "mode": "list",
+          "cachedResultName": "Contador Alfa Realty",
+          "cachedResultUrl": "/projects/MwHlwplqQFWjR5oc/datatables/FnX2YJmlc8ReRq1H"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Valor",
+              "keyValue": "AGUARDANDO"
+            }
+          ]
+        },
+        "limit": 1000
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        10960,
+        8496
+      ],
+      "id": "82fab284-c5de-414f-b1c6-f09251d76c43",
+      "name": "Get row(s)",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "content": "## Busca leads\n**Busca os leads de 5 em 5 minutos no DB do n8n**",
+        "height": 220,
+        "width": 344,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        10768,
+        8400
+      ],
+      "typeVersion": 1,
+      "id": "d0be8978-c26b-4da1-bc35-83d780a42505",
+      "name": "Sticky Note78"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        11584,
+        8304
+      ],
+      "id": "3cd80be6-0f2d-46a8-bfd7-022fad5f813c",
+      "name": "Loop Over Items",
+      "executeOnce": false
+    },
+    {
+      "parameters": {
+        "content": "## Loop leads\n**Passa por todos os leads presentes no n8n**",
+        "height": 236,
+        "width": 264,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        11504,
+        8208
+      ],
+      "typeVersion": 1,
+      "id": "24949812-4606-4b37-9374-6d07b0185ef6",
+      "name": "Sticky Note79"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FnX2YJmlc8ReRq1H",
+          "mode": "list",
+          "cachedResultName": "Contador Alfa Realty",
+          "cachedResultUrl": "/projects/MwHlwplqQFWjR5oc/datatables/FnX2YJmlc8ReRq1H"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "JSON",
+              "keyValue": "={{ $('Get row(s)').item.json.JSON }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Valor": "ERRO"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "JSON",
+              "displayName": "JSON",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Valor",
+              "displayName": "Valor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        12384,
+        8416
+      ],
+      "id": "489c3236-7266-4020-b79a-bb4b789384bb",
+      "name": "Update row(s)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Receba a string\nconst stringData = $input.first().json.JSON;\n\n// Converta a string de volta para objeto\nconst objectData = JSON.parse(stringData);\n\n// Como objectData é um array, pegue o primeiro item\nconst firstItem = objectData[0];\n\n// Retorne no formato do n8n\nreturn [{ json: firstItem }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12240,
+        8416
+      ],
+      "id": "46a56e8a-ed09-43eb-8cb0-78c736022595",
+      "name": "JSON -object1"
+    },
+    {
+      "parameters": {
+        "content": "## Retira object\n**Retira o objeto do json e adiciona a tag erro no DB**",
+        "height": 236,
+        "width": 344,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        12192,
+        8320
+      ],
+      "typeVersion": 1,
+      "id": "efe9c6ba-b1e9-4657-b657-7a96b8f7422d",
+      "name": "Sticky Note80"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "FnX2YJmlc8ReRq1H",
+          "mode": "list",
+          "cachedResultName": "Contador Alfa Realty",
+          "cachedResultUrl": "/projects/MwHlwplqQFWjR5oc/datatables/FnX2YJmlc8ReRq1H"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "JSON",
+              "keyValue": "={{ $('Loop Over Items').item.json.JSON }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        19728,
+        8272
+      ],
+      "id": "e673c572-0da6-4911-a442-753fb82975ca",
+      "name": "Delete row(s)1",
+      "retryOnFail": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "content": "## Pega lead\n**Faz um get no lead pelo ID**",
+        "height": 220,
+        "width": 216,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        19664,
+        8192
+      ],
+      "typeVersion": 1,
+      "id": "628d81cc-f450-409b-b6c7-b93e9b72ee32",
+      "name": "Sticky Note81"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Receba o JSON completo\nconst item = $input.first().json;\n\n// Extraia a string do JSON\nconst name = item.data[0].body.leads[0].name;\n\n// Regex para detectar e remover caracteres especiais\n// Permite: letras, números, espaços e acentos\nconst specialCharsRegex = /[!@#$%^&*()_+\\-=\\[\\]{}|;:'\",.<>?/~`]/g;\n\n// Verifica se tem caracteres especiais\nif (specialCharsRegex.test(name)) {\n  // Remove os caracteres especiais\n  const cleanedName = name.replace(specialCharsRegex, '');\n  \n  // Se a string ficar vazia, retorna FALSE dentro de um objeto\n  if (cleanedName === '' || cleanedName.trim() === '') {\n    return [{ json: { result: false } }];\n  }\n  \n  // Atualiza o JSON com a string limpa\n  item.data[0].body.leads[0].name = cleanedName;\n  \n  // Retorna o JSON completo com a string limpa\n  return [{ json: item }];\n} else {\n  // Se não tiver caracteres especiais, retorna o JSON completo sem modificações\n  return [{ json: item }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        11520,
+        7664
+      ],
+      "id": "072baadc-6cd4-4ff9-bd1d-703710184ee8",
+      "name": "Verifica caracter1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0d110aa2-323d-4c27-a0cc-451c421a6528",
+              "leftValue": "={{ $json.result }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        11664,
+        7664
+      ],
+      "id": "8f51ba4a-ffc5-4956-94aa-63300c29bd96",
+      "name": "Caracter true/false1"
+    },
+    {
+      "parameters": {
+        "content": "## Verifica Caracter\n**Verifica se tem caractere especial no nome**",
+        "height": 236,
+        "width": 312,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        11488,
+        7568
+      ],
+      "typeVersion": 1,
+      "id": "b2ac0d98-b5e1-4996-b035-d07d12690d82",
+      "name": "Sticky Note82"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        12160,
+        7184
+      ],
+      "id": "371c2afe-8cd9-46a9-966d-dee3c87b1941",
+      "name": "Pega a linha9",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let ini = $input.first().json[\"entrada rd\"]\n\nini -= 1\n\nreturn [\n  {\n    json: {\n      soma: ini\n    }\n  }\n]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        12304,
+        7184
+      ],
+      "id": "cfb39451-fbb2-443d-9bee-30681a356a25",
+      "name": "Subtrai1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "## Subtrai Entrada RD\n**Subtrai o número da Entrada RD por 1**",
+        "height": 236,
+        "width": 424,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        12144,
+        7104
+      ],
+      "typeVersion": 1,
+      "id": "c2f5ee4f-1cb1-4d58-a3aa-8294136cc144",
+      "name": "Sticky Note83"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "79b9f691-ab89-4760-9c15-1914589cf6c6",
+              "leftValue": "={{ $json.idenc }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        16512,
+        8384
+      ],
+      "id": "5ca9e59f-e8a8-4771-a6e7-d0cd4e40c4e9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "url": "=https://alfarealty.cvcrm.com.br/api/v1/cadastros/empreendimentos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "gestao@waveconnection.com.br"
+            },
+            {
+              "name": "accept",
+              "value": "application/json"
+            },
+            {
+              "name": "token",
+              "value": "TOKEN_FAKE"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        16896,
+        8384
+      ],
+      "id": "62f1f3db-d1fa-4426-9486-4f44a7a96d6e",
+      "name": "Get empreendimentos1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "empreendimentos",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        17024,
+        8384
+      ],
+      "id": "9c14c698-8ecc-4cf7-ae64-73b1768be94e",
+      "name": "Aggregate4"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "emprepa",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        17280,
+        8384
+      ],
+      "id": "1dabb0a9-81a5-47c3-ab84-ce359a53c063",
+      "name": "Aggregate5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 🔹 Variável 1: string recebida (ex: padua-114-higenopolis-teste-internit)\nlet textoEntrada = $('Filtragem1').first().json.Produto\n\nif (textoEntrada == null) {\n  textoEntrada = $('Filtragem1').first().json.Origem\n}\n\n// 🔹 Variável 2: lista de empreendimentos\nconst lista =\n  $input.first().json.emprepa || [];\n\n// 🔹 Função para normalizar textos (remove acento, símbolos, caixa)\nconst normalizar = (str) =>\n  str\n    .toString()\n    .normalize(\"NFD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\") // remove acentos\n    .toLowerCase()\n    .replace(/[^a-z0-9]/g, \"\"); // remove tudo que não for letra/número\n\nconst entradaNormalizada = normalizar(textoEntrada);\n\nlet idEncontrado = null;\nlet nomeEncontrado = null;\n\n// 🔹 Percorre os empreendimentos\nfor (const emp of lista) {\n  const nomeNormalizado = normalizar(emp.nome);\n\n  // Regex flexível (procura o nome dentro da string)\n  const regex = new RegExp(nomeNormalizado, \"i\");\n\n  if (regex.test(entradaNormalizada)) {\n    idEncontrado = emp.idempreendimento;\n    nomeEncontrado = emp.nome;\n    break;\n  }\n}\n\n// 🔹 Retorno\nreturn [\n  {\n    json: {\n      empreendimento_encontrado: nomeEncontrado,\n      idempreendimento: idEncontrado\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        17408,
+        8384
+      ],
+      "id": "ed36b8bd-8844-434b-a960-106e5879cc20",
+      "name": "Regex ID1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pega o array principal\nconst empreendimentos =\n  $input.first().json.empreendimentos || [];\n\n// Mapeia cada empreendimento para um item separado\nconst resultado = empreendimentos.map(emp => {\n  return {\n    json: {\n      nome: emp.nome,\n      idempreendimento: emp.idempreendimento\n    }\n  };\n});\n\n// Retorna vários itens (um por empreendimento)\nreturn resultado;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        17152,
+        8384
+      ],
+      "id": "03a0992a-c187-4a22-8f8f-b9955a30b30d",
+      "name": "Separar id e nome1"
+    },
+    {
+      "parameters": {
+        "content": "## Pega ID empreendimento\n**Pega o ID do empreendimento no CV crm e faz a comparação via regex**",
+        "height": 312,
+        "width": 820,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        16848,
+        8256
+      ],
+      "typeVersion": 1,
+      "id": "9317e4a2-742c-4039-8050-f116c13e7a52",
+      "name": "Sticky Note84"
+    },
+    {
+      "parameters": {
+        "jsCode": "let idemp = $('Regex/Switch1').first().json.idenc\nlet idempreg = $input.first().json.idempreendimento\nlet i = idemp\n\nif (idemp == 0) {\n  i = idempreg\n}\n\nreturn [\n  {\n    json: {\n      b: i\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        17536,
+        8384
+      ],
+      "id": "5ba58393-c982-4968-81c2-d65091bf51ec",
+      "name": "ID EMPREENDIMENTO1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c7c034b7-d52d-4d45-a5f3-43fb5c73e652",
+              "leftValue": "={{ $json.body.leads[0].last_conversion.content.identificador }}",
+              "rightValue": "confirmacao-de-gravacao-filmmaker-gravacao-lignea-higienopolis",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c41caedc-48a9-429f-b1fe-170f7049d7a8",
+              "leftValue": "={{ $json.body.leads[0].last_conversion.content.identificador }}",
+              "rightValue": "/contato/venda-seu-terreno",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "469859df-90fc-45bd-8269-6f62ad439f88",
+              "leftValue": "={{ $json.body.leads[0].last_conversion.content.identificador }}",
+              "rightValue": "alfa-magazine",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "b594be3b-c71f-44a8-8895-7cff4b996161",
+              "leftValue": "={{ $json.body.leads[0].last_conversion.content.identificador }}",
+              "rightValue": "Alfa Collection",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "00e2c845-d7f3-42ab-ad5f-26a6d02947ae",
+              "leftValue": "={{ $json.body.leads[0].last_conversion.content.identificador }}",
+              "rightValue": "trabalhe",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "7a69f149-cfcd-4342-815d-dd55d81b8ca3",
+              "leftValue": "={{ $json.body.leads[0].last_conversion.content.identificador }}",
+              "rightValue": "parceiro",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "0c19ab33-d32a-44f7-b2f7-6b5c7e717c89",
+              "leftValue": "={{ $json.body.leads[0].last_conversion.content.identificador }}",
+              "rightValue": "fornecedor",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "eff6d705-e6bd-4a82-b5b2-c67b0b665211",
+              "leftValue": "={{ $json.body.leads[0].last_conversion.content.identificador }}",
+              "rightValue": "insercao-manual",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        10784,
+        6704
+      ],
+      "id": "84237d09-35ea-4e9b-ad33-028fbde3e81b",
+      "name": "Formulários que não são contabilizados1"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Entrada dos leads para serem contabilizados nos contadores\n**Nesta parte, os leads que entram no RD, eles passam pelos blocos para serem contabilizados, e eles são:**\n - Webhook1: Onde entra o JSON que vem do RD\n - Formulários que não são contabilizados: Um IF, que serve para que certos formulários não sejam contabilizados\n - Pega a linha3: Neste bloco, ele acessa nosso banco de dados no supabase e busca os números do contador\n - Somas +: Um script feito em JavaScript, onde ele irá pegar o número atual no supabase, e somar +1",
+        "height": 560,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        10624,
+        6336
+      ],
+      "typeVersion": 1,
+      "id": "113304ef-e95f-43d0-a553-cf5380327fa1",
+      "name": "Sticky Note85"
+    },
+    {
+      "parameters": {
+        "content": "## 6.Remoção do lead do contador\n**Quando o lead possui um caractere especial, ele não deve ser contabilizado:**\n\n - Pega a linha5: Pega no nosso banco de dados, no supabase, o número do contador inicial\n - Subtrai: Um script em JavaScript, onde irá pegar o número atual e subtrair 1\n - Atualiza o número4: Atualiza no supabase o número atual do contador",
+        "height": 416,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        12032,
+        6944
+      ],
+      "typeVersion": 1,
+      "id": "9c6e8e1f-6b6c-480a-9a2f-e82e626c70ce",
+      "name": "Sticky Note86"
+    },
+    {
+      "parameters": {
+        "content": "## 2. ENTRADA DO LEAD NO SISTEMA\n**2.1 Webhook (entrada do RD Station)**\n\nO processo se inicia quando o RD Station envia um lead para o endpoint:\n/webhook/rd_alfa\n\nNesse momento o n8n recebe o JSON completo contendo:\n - Nome\n - E-mail\n - Telefones (várias origens possíveis)\n - Tags\n - Dados da conversão\n - Origem do tráfego\n - Identificador do anúncio/formulário\n - Dados de campanhas\n - Entre outras informações\nEsse JSON bruto será usado para todo o processamento.\n\n\n## 3. LIMPEZA, TRATAMENTO E PREPARAÇÃO DO LEAD\n**3.1 Conversão do JSON em texto**\n\nO bloco \"Aggregate2\" capta o JSON recebido e o centraliza em um objeto.\nDepois o bloco \"JSON object\" converte esse JSON completo para uma string, que é salva no banco interno do n8n.\n\nIsso permite:\n - Armazenar o lead original\n - Processar o lead mesmo se uma tentativa falhar\n - Reprocessar dados de maneira segura\n\nBanco de dados interno:\nDataTable ID: FnX2YJmlc8ReRq1H\nCampo usado:\n - JSON → armazena o texto do lead\n - Valor → status (\"AGUARDANDO\", \"ERRO\")",
+        "height": 1024,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        10624,
+        6944
+      ],
+      "typeVersion": 1,
+      "id": "cf961624-53da-4651-99a3-0ff2c79d3aa7",
+      "name": "Sticky Note87"
+    },
+    {
+      "parameters": {
+        "content": "## 4. FILTROS E REGRAS DE QUALIDADE\n**4.1 Verificação de caracteres inválidos**\n\nO script \"Verifica caracter\" avalia se o nome do lead possui caracteres especiais.\nSe possuir:\n - Remove o caractere\n - Caso retornar vazio, um processo remove 1 unidade do contador no Supabase\n(blocos: Pega a linha5 → Subtrai → Atualiza o número4)\nSe não possuir:\n - O lead segue normalmente para o processamento\n\n## 5. CONTROLE DE ENTRADAS NO SUPABASE\nExistem contadores para controle interno.\nBanco: Supabase – tabela contadores\nEmpresa: Alfa Realty\n\nCampos utilizados:\n - entrada rd\n - inicio rd > cv\n - final rd > cv\n - inicio cv > rd\n - final cv > rd\n\nToda vez que um lead chega pelo webhook:\n - O fluxo verifica se o formulário é contabilizado ou não (IF \"Formulários que não são contabilizados\")\n - Caso contabilizado, soma +1 em entrada rd\n",
+        "height": 880,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        11328,
+        6944
+      ],
+      "typeVersion": 1,
+      "id": "8fd1fefa-6aea-4668-b48a-e5ee76768ad3",
+      "name": "Sticky Note88"
+    },
+    {
+      "parameters": {
+        "content": "## 7. Envia o lead para o DB\n**Nesta parte, o JSON do lead será enviado para o DB do N8N:**\n\n - JSON object: Tranforma o JSON do lead em uma String, ou seja, transforma em um texto para que seja armazenado no DB do N8N\n - Insert row1: Insere o JSON em texto na linha do DB do N8N",
+        "height": 416,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        12032,
+        7408
+      ],
+      "typeVersion": 1,
+      "id": "dae9ddc9-7404-45ad-8f3f-7afc4129398b",
+      "name": "Sticky Note89"
+    },
+    {
+      "parameters": {
+        "content": "## 8. DISPARO AUTOMÁTICO (A CADA 1 MINUTO)\n**8.1 1m (Schedule Trigger)**\nEste bloco é o gatilho que ativa o fluxo automaticamente.\nEle roda de 1 em 1 minuto, sem necessidade de intervenção humana.\nSua função:\n - Ligar o fluxo periodicamente.\n - Garantir que nenhum lead fique esquecido no banco interno.\n\n## 9. BUSCA DE LEADS NA FILA INTERNA DO N8N\n**9.1 Get row(s)1**\nBusca todos os leads armazenados no DataTable interno do n8n, onde:\n - A tabela usada é a mesma do fluxo principal: FnX2YJmlc8ReRq1H\n - Filtra apenas os leads com o campo Valor = \"AGUARDANDO\"\n - Limite de busca: até 1000 registros por execução\nEste bloco recupera apenas os leads que ainda não foram processados, evitando retrabalho ou duplicidade.",
+        "height": 624,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        10624,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "03dd32e8-56c4-4f60-ae38-5f3a53369881",
+      "name": "Sticky Note90"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        10816,
+        8496
+      ],
+      "id": "9bbc030b-71a8-45f8-97b2-3dad82153904",
+      "name": "1m1"
+    },
+    {
+      "parameters": {
+        "content": "## GLOSSÁRIO SIMPLIFICADO \n**Abaixo estão explicações curtas e objetivas de termos que podem parecer técnicos, traduzidas para uma linguagem simples.**\n\n**Webhook**\nUm “ponto de entrada” onde outro sistema (como o RD Station) envia informações automaticamente para o n8n. Pense como uma “caixa de correio digital” que recebe novos leads.\n\n**JSON**\nÉ apenas um formato de texto organizado, parecido com uma ficha digital contendo campos como “nome”, “telefone”, “origem”. É a forma como os sistemas trocam informações entre si.\n\n**GET**\nÉ um tipo de chamada para buscar informações em outro sistema.\nExemplo: “GET por e-mail” significa “buscar no CRM se já existe alguém com esse e-mail”.\n\n**POST**\nÉ o contrário de GET: é enviar ou criar informações em outro sistema.\nExemplo: “POST lead” significa “criar ou atualizar este lead no CRM”.\n\n**API**\nÉ como uma “ponte” que permite que dois sistemas conversem automaticamente.\nExemplo: o n8n conversa com o CRM usando a API do CRM.\n\n**Regex**\nÉ uma forma de reconhecer textos pela semelhança.\nPor exemplo: identificar que “lux-alto-da-lapa” e “LUX Alto da Lapa” se referem ao mesmo empreendimento, mesmo escritos de maneiras diferentes.\n\n**Switch / IF**\nSão blocos de decisão.\nSwitch: escolhe um caminho entre vários.\nIF: faz uma pergunta (“isso é verdadeiro ou falso?”) e segue o caminho correspondente.\n\n**Supabase**\nÉ um banco de dados na nuvem. Aqui ele guarda os contadores usados para medir quantos leads entraram ou foram processados.\n\n**DataTable do n8n**\nÉ um banco de dados simples dentro do próprio n8n. Guarda leads temporariamente enquanto são processados.\n\n**Aggregate**\nJunta informações em um único lugar. Serve para organizar melhor os dados antes de usar.\n\n**String**\nUm texto simples. Às vezes é necessário transformar um dado em texto para conseguir armazená-lo ou compará-lo.\n\n**Normalização**\nÉ ajustar textos para facilitar comparações.\nExemplo: remover acentos, deixar tudo minúsculo, tirar espaços etc.\n\n**Token**\nÉ uma espécie de “senha digital” que autoriza o n8n a acessar outro sistema, como o CRM.\n\n**Loop**\nSignifica “repetição”. Serve para processar vários itens, um por um.Intervalo (1 minuto, diário, etc.)\nSão gatilhos automáticos que dizem ao n8n quando executar uma parte do fluxo sem que ninguém precise apertar botão.\n\n**Links:**\nSupabase: https://supabase.com/dashboard/project/mhjweglulojputrqtiby/editor/150263",
+        "height": 1168,
+        "width": 864
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        10624,
+        5136
+      ],
+      "typeVersion": 1,
+      "id": "6848b897-5eaa-475c-bc3b-1201d5314051",
+      "name": "Sticky Note91"
+    },
+    {
+      "parameters": {
+        "content": "## 13. TRATAMENTO DOS CAMPOS DO LEAD\nApós validar que o lead pode seguir, iniciam-se tratamentos importantes:\n\n**13.1 Filtragem dos dados**\nCom o nó \"Filtragem\", o sistema extrai e organiza todos os campos necessários:\n - Nome\n - E-mail\n - Telefones (até 6 possibilidades)\n - Tags\n - Produto\n - Origem\n - Primeira origem da conversão\n - Mídia\n - Entre outros",
+        "height": 608,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        13440,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "7bcb8990-da7d-4595-aacb-28668d91f866",
+      "name": "Sticky Note92"
+    },
+    {
+      "parameters": {
+        "content": "**13.5 Escolha do telefone válido**\nComo o RD Station pode enviar telefone em vários campos, o script \"if número\" faz:\n - Verifica telefone1\n - Se vazio, telefones 2, 3, 4, 5 e 6\n - Retorna o primeiro telefone válido",
+        "height": 416,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        15680,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "162e6b77-2eb4-45ca-a22f-cee002bf2e4f",
+      "name": "Sticky Note93"
+    },
+    {
+      "parameters": {
+        "content": "**13.4 Normalização da origem**\nNó \"Tratar origem\":\nExemplos:\n - \"Facebook Ads\", \"Meta\", \"facebook.com\" → Facebook\n - \"Google\", \"googleads\" → Google\n - Palavras contendo \"alfa realty\" → alfarealty.com.br\n - Casos diversos → Outros",
+        "height": 416,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        15120,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "8c82b579-aa19-49ec-a113-e267d10c0671",
+      "name": "Sticky Note94"
+    },
+    {
+      "parameters": {
+        "content": "**13.2 Tradução da mídia**\nNó \"Tradutor\":\nExemplos:\n - paid_search → Busca Paga\n - organic_search → Busca Orgânica\n - social → Redes Sociais\n - direct → Tráfego Direto",
+        "height": 416,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        14000,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "703a59e3-367f-4dd9-a3e4-500760fec0ad",
+      "name": "Sticky Note95"
+    },
+    {
+      "parameters": {
+        "content": "**13.3 Primeira origem resumida**\nNó \"Primeira Origem\" converte:\n - Facebook → FB\n - Google → GO\n - Direct → TD\n - Instagram → IG\n - Outros → OU",
+        "height": 416,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        14560,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "f98b8a30-29c2-47c4-9bb0-8d3c10317584",
+      "name": "Sticky Note96"
+    },
+    {
+      "parameters": {
+        "content": "## 14. IDENTIFICAÇÃO DO EMPREENDIMENTO\nO fluxo possui dois métodos complementares para descobrir o empreendimento correto:\n\n**14.1 Regex/Switch (lista fixa)**\nVerifica o texto do identificador e faz match com mapeamentos conhecidos, por exemplo:\n - “180 Fidalga” → id 3\n - “Blues Perdizes” → id 5\n - Se não encontrar, id = 0.",
+        "height": 528,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        16240,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "7a957412-0151-45e5-ac7c-00ed09027d64",
+      "name": "Sticky Note97"
+    },
+    {
+      "parameters": {
+        "content": "**14.2 Consulta ao CV CRM (dinâmico)**\nQuando id = 0 no passo anterior:\n - Faz GET em https://alfarealty.cvcrm.com.br/api/v1/cadastros/empreendimentos\n - Normaliza os nomes\n - Usa Regex para achar correspondência com o nome do lead\n - Caso encontre, retorna idempreendimento.\n\n**14.3 Escolha final do ID**\nSe a regex fixa encontrou → usa aquele ID.\nSe não → usa o ID dinâmico encontrado no CRM.",
+        "height": 576,
+        "width": 912
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        16800,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "0ca7947c-cb7e-47a7-80c9-246f9579815e",
+      "name": "Sticky Note98"
+    },
+    {
+      "parameters": {
+        "content": "## 15. VERIFICAÇÃO SE O LEAD JÁ EXISTE NO CRM\nAntes de criar ou atualizar:\n - GET por e-mail\n - GET por telefone\n\nSe existir → atualiza\nSe não existir → cria novo registro",
+        "height": 688,
+        "width": 592
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        17760,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "ad085540-508c-4eb8-b160-2579dc7ee7c7",
+      "name": "Sticky Note99"
+    },
+    {
+      "parameters": {
+        "content": "## 16. TRATAMENTO DE TAGS\nO n8n verifica se existem ou não tags:\n - Se tem tag → fluxo envia usando o caminho “tem tag”\n - Se não tem tag → fluxo envia usando o caminho “sem tag”",
+        "height": 688,
+        "width": 544
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        18400,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "39b0172d-6e34-4f16-9ff1-3c74e33fb9d2",
+      "name": "Sticky Note100"
+    },
+    {
+      "parameters": {
+        "content": "## 17. ENVIO AO CRM (CVCRM)\nExistem três variações do POST dependendo dos caminhos:\n\n**17.1 Atualização com tags**\nPOST /comercial/leads com:\n - permitir_alteracao = true\n - tags\n - telefone\n - e-mail\n - etc.\n\n**17.2 Criação nova sem tags**\nPOST sem campo “tags”.\n\n**17.3 Criação nova com tags**\nPOST com o campo “tags”.\nEsses POSTs estão no formato JSON bruto, enviados diretamente ao endpoint: https://alfarealty.cvcrm.com.br/api/v1/comercial/leads\nCom cabeçalhos:\n - email: gestao@waveconnection.com.br\n - accept: application/json\n - token: a09577b7c1651b19300b2789156342be4cb48bea",
+        "height": 1504,
+        "width": 496
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        18992,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "01f642a1-8bb2-4ac1-aa85-5f388711ad34",
+      "name": "Sticky Note101"
+    },
+    {
+      "parameters": {
+        "content": "## 18. APÓS ENVIAR → REMOÇÃO DO DB INTERNO\nSe o envio ao CV CRM funcionar:\n - O lead é apagado do DataTable interno\n(nó “Delete row(s)”)\nAssim o n8n não tenta reprocessar o lead no próximo ciclo.",
+        "height": 416,
+        "width": 448
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        19536,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "f4fafcbb-4f71-4f73-9911-f776f1d936bc",
+      "name": "Sticky Note102"
+    },
+    {
+      "parameters": {
+        "content": "## 20. ENVIOS DIÁRIOS AO DISCORD (RELATÓRIO)\nTodos os dias às 08:30:\n - Busca os contadores no Supabase\n - Formata a data\n - Envia para o Discord pelo webhook configurado",
+        "height": 464,
+        "width": 624
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20592,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "4299c667-a71c-4558-a229-1b84119d66ce",
+      "name": "Sticky Note103"
+    },
+    {
+      "parameters": {
+        "content": "## 10. PASSAGEM DOS LEADS PARA PROCESSAMENTO\n**10.1 Loop Over Items1**\nDepois que Get row(s)1 encontra os leads pendentes, este bloco:\n - Recebe a lista dos leads\n - Processa um por vez, em ordem\n - Envia cada lead individualmente para o fluxo principal de integração RD → N8N → CV CRM\nSua função é impedir sobrecarga do sistema e reduzir risco de erros quando há muitos itens.",
+        "height": 448,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        11328,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "2da5668b-9a87-437d-80fc-de7d16a3d838",
+      "name": "Sticky Note104"
+    },
+    {
+      "parameters": {
+        "content": "## 11. CONVERSÃO DO TEXTO PARA OBJETO\n**11.1 JSON -object**\nEste bloco tem a função de reverter o texto salvo anteriormente no banco interno de volta para formato de objeto JSON, que o n8n consegue interpretar normalmente.\nEle realiza três passos simples:\n - Pega o conteúdo salvo como texto (campo JSON do DataTable).\n - Converte esse texto novamente para um objeto completo.\n - Como o conteúdo representa um array, extrai somente o primeiro item, que é o lead original.\n\n**11.2 Update row(s)1**\nApós reconstruir o lead, este bloco atualiza o registro correspondente no banco interno do n8n.",
+        "height": 560,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        12032,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "265740e1-5fc6-44a3-994a-c99484777892",
+      "name": "Sticky Note105"
+    },
+    {
+      "parameters": {
+        "content": "## 12. BUSCA DO VALOR ATUAL\n**12.1 Pega a linha**\nBusca no Supabase, na tabela contadores, o registro da empresa Alfa Realty.\nEsse registro contém o número atual de “inicio rd > cv”.\n\n**12.2 Soma +1**\nRecebe o número atual e adiciona +1.\nEsse valor atualizado é retornado como soma.\n\n**12.3. Atualiza o número**\nSalva no banco o novo valor de inicio rd > cv, substituindo o número anterior.\n\n**12.4. Sticky Note2**\nIndica apenas, de forma explicativa, que este conjunto de blocos serve para contar quantos leads chegaram do RD.",
+        "height": 608,
+        "width": 656
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        12736,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "0c1b48e0-514e-4c85-be72-16bf9cd8703e",
+      "name": "Sticky Note106"
+    },
+    {
+      "parameters": {
+        "content": "## 19. DISPARO DO PROCESSO\n**19.1 Wait3**\nInsere um pequeno intervalo antes de atualizar o contador.\nEvita chamadas muito rápidas ao banco e organiza o fluxo.\n\n**19.2 Pega a linha1**\nConsulta no Supabase, na tabela contadores, o registro da empresa Alfa Realty, recuperando o número atual de final rd > cv, que representa quantos leads chegaram ao CV.\n\n**19.3 Soma +**\nRecebe o valor atual do contador e adiciona +1, indicando que mais um lead foi enviado ao CV CRM.\n\n**19.4 Atualiza o número1**\nGrava no banco o novo valor do contador final rd > cv, substituindo o número antigo.",
+        "height": 1024,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20032,
+        8016
+      ],
+      "typeVersion": 1,
+      "id": "0fffe405-3e94-4d07-93f4-e78ceedbeab3",
+      "name": "Sticky Note107"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "contadores",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "empresa",
+              "condition": "eq",
+              "keyValue": "Alfa Realty"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "entrada rd",
+              "fieldValue": "={{ $json.soma }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        12448,
+        7184
+      ],
+      "id": "a4801eb5-f133-4227-b8e5-784987927a26",
+      "name": "Atualiza o número7",
+      "credentials": {
+        "supabaseApi": {
+          "id": "wSaSM6dXwDA6340i",
+          "name": "[SUPABASE] Wave"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        18176,
+        8544
+      ],
+      "id": "c2ae3c2f-baf7-4e9b-84a2-d47f6045f9a8",
+      "name": "Wait5",
+      "webhookId": "654bc77d-6146-4268-942b-474b4f342188"
+    }
+  ],
+  "connections": {
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "Aggregate3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtragem1": {
+      "main": [
+        [
+          {
+            "node": "Tradutor1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Att post4": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Verifica Tag3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if número1": {
+      "main": [
+        [
+          {
+            "node": "Regex/Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Att post5": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get lead email1": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get lead telefone1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get lead telefone1": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tratar origem1": {
+      "main": [
+        [
+          {
+            "node": "if número1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Primeira Origem1": {
+      "main": [
+        [
+          {
+            "node": "Tratar origem1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Att post6": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica Tag2": {
+      "main": [
+        [
+          {
+            "node": "Verifica caminho tag2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica caminho tag2": {
+      "main": [
+        [
+          {
+            "node": "Att post6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Att post5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regex/Switch1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica caminho tag3": {
+      "main": [
+        [
+          {
+            "node": "Att post4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Att post7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica Tag3": {
+      "main": [
+        [
+          {
+            "node": "Verifica caminho tag3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Att post7": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soma +2": {
+      "main": [
+        [
+          {
+            "node": "Atualiza o número3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pega a linha4": {
+      "main": [
+        [
+          {
+            "node": "Soma +2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atualiza o número3": {
+      "main": [
+        [
+          {
+            "node": "Filtragem1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soma +3": {
+      "main": [
+        [
+          {
+            "node": "Atualiza o número5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pega a linha6": {
+      "main": [
+        [
+          {
+            "node": "Soma +3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Atualiza o número5": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait4": {
+      "main": [
+        [
+          {
+            "node": "Pega a linha6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Pega a linha7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pega a linha7": {
+      "main": [
+        [
+          {
+            "node": "Date & Time1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time1": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Discord1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook3": {
+      "main": [
+        [
+          {
+            "node": "Formulários que não são contabilizados1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pega a linha8": {
+      "main": [
+        [
+          {
+            "node": "Somas +1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Somas +1": {
+      "main": [
+        [
+          {
+            "node": "Atualiza o número6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tradutor1": {
+      "main": [
+        [
+          {
+            "node": "Primeira Origem1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate3": {
+      "main": [
+        [
+          {
+            "node": "Verifica caracter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON object1": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "JSON -object1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row(s)": {
+      "main": [
+        [
+          {
+            "node": "Pega a linha4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON -object1": {
+      "main": [
+        [
+          {
+            "node": "Update row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)1": {
+      "main": [
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verifica caracter1": {
+      "main": [
+        [
+          {
+            "node": "Caracter true/false1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Caracter true/false1": {
+      "main": [
+        [
+          {
+            "node": "Pega a linha9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "JSON object1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pega a linha9": {
+      "main": [
+        [
+          {
+            "node": "Subtrai1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Subtrai1": {
+      "main": [
+        [
+          {
+            "node": "Atualiza o número7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "ID EMPREENDIMENTO1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get empreendimentos1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get empreendimentos1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate4": {
+      "main": [
+        [
+          {
+            "node": "Separar id e nome1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate5": {
+      "main": [
+        [
+          {
+            "node": "Regex ID1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regex ID1": {
+      "main": [
+        [
+          {
+            "node": "ID EMPREENDIMENTO1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separar id e nome1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ID EMPREENDIMENTO1": {
+      "main": [
+        [
+          {
+            "node": "Get lead email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formulários que não são contabilizados1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Pega a linha8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1m1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait5": {
+      "main": [
+        [
+          {
+            "node": "Verifica Tag2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {
+    "Webhook2": [
+      {
+        "headers": {
+          "host": "workflows.waveconnection.com.br",
+          "user-agent": "Typhoeus - https://github.com/typhoeus/typhoeus",
+          "content-length": "2415",
+          "accept": "*/*",
+          "content-type": "application/json",
+          "timeout": "10",
+          "x-b3-sampled": "0",
+          "x-b3-spanid": "34a12224b013b0ca",
+          "x-b3-traceid": "00000000000000001826a2f55eaca92f",
+          "x-datadog-parent-id": "3792349902190915786",
+          "x-datadog-sampling-priority": "0",
+          "x-datadog-trace-id": "1740257480764336431",
+          "x-forwarded-for": "35.184.177.222",
+          "x-forwarded-host": "workflows.waveconnection.com.br",
+          "x-forwarded-port": "443",
+          "x-forwarded-proto": "https",
+          "x-forwarded-server": "063fe8dcf22d",
+          "x-real-ip": "35.184.177.222",
+          "accept-encoding": "gzip"
+        },
+        "params": {},
+        "query": {},
+        "body": {
+          "leads": [
+            {
+              "id": "1730239650",
+              "email": "hdcastellani@gmail.com",
+              "phone": null,
+              "name": "Henrique D. Castellani",
+              "company": null,
+              "job_title": null,
+              "bio": null,
+              "public_url": "http://app.rdstation.com.br/leads/public/12e877af-0768-4dd1-a23c-fbc32b5e7520",
+              "created_at": "2021-09-05T21:24:17.144-03:00",
+              "opportunity": "false",
+              "number_conversions": "7",
+              "user": null,
+              "first_conversion": {
+                "content": {
+                  "identificador": "whatsapp-reserva-alto-de-pinheiros",
+                  "traffic_source": "encoded_eyJmaXJzdF9zZXNzaW9uIjp7InZhbHVlIjoiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8iLCJleHRyYV9wYXJhbXMiOnt9fSwiY3VycmVudF9zZXNzaW9uIjp7InZhbHVlIjoiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8iLCJleHRyYV9wYXJhbXMiOnt9fSwiY3JlYXRlZF9hdCI6MTYzMDg4Nzc3MTkyOX0=",
+                  "_doe": "",
+                  "created_at": "2021-09-06T00:24:17.144731Z",
+                  "email_lead": "hdcastellani@gmail.com",
+                  "Nome": "Henrique castellani",
+                  "Telefone": "+55 (11) 97511-7263",
+                  "UF": null
+                },
+                "created_at": "2021-09-05T21:24:17.144-03:00",
+                "cumulative_sum": "1",
+                "source": "whatsapp-reserva-alto-de-pinheiros",
+                "conversion_origin": {
+                  "source": "Google",
+                  "medium": "organic",
+                  "value": null,
+                  "campaign": null,
+                  "channel": "Organic Search"
+                }
+              },
+              "last_conversion": {
+                "content": {
+                  "etapa_oportunidade": "avaliando_e_visitando",
+                  "Faixa de Investimento": "de_r$_3_milhões_a_r$_4_milhões",
+                  "nome": "Henrique D. Castellani",
+                  "celular": "+5511975117263",
+                  "traffic_source": "utm_source=Facebook%20Ads&utm_medium=cpc&utm_campaign=ONE%20%7C%20180Fidalga%20-%20Mai.%2026",
+                  "identificador": "ONE | 180Fidalga - Mai. 26",
+                  "facebook_lead_id": "26872701375726105",
+                  "email_lead": "hdcastellani@gmail.com",
+                  "phone_lead": null,
+                  "UF": null
+                },
+                "created_at": "2026-05-18T10:57:17.087-03:00",
+                "cumulative_sum": "7",
+                "source": "ONE | 180Fidalga - Mai. 26",
+                "conversion_origin": {
+                  "source": "Facebook Ads",
+                  "medium": "cpc",
+                  "value": null,
+                  "campaign": "ONE | 180Fidalga - Mai. 26",
+                  "channel": "Paid Search"
+                }
+              },
+              "custom_fields": {
+                "Anapro Atendimento Produto Nome": "Reserva Alto de Pinheiros",
+                "Anapro Atendimento Status": "ENCERRADO",
+                "Anapro Atendimento Pipeline Grupo": "Pesquisa",
+                "Anapro Atendimento Pipeline Fase": "Pesquisa / Fiz contato, aguardando retorno",
+                "Faixa de Investimento": "de_r$_3_milhões_a_r$_4_milhões"
+              },
+              "website": null,
+              "personal_phone": "(11) 975117263",
+              "mobile_phone": "+5511975117263",
+              "city": null,
+              "state": null,
+              "tags": [
+                "leads_acopiara",
+                "evento-vivi-ximenez",
+                "180_fidalga",
+                "excluir",
+                "reserva"
+              ],
+              "lead_stage": "Lead",
+              "last_marked_opportunity_date": null,
+              "uuid": "12e877af-0768-4dd1-a23c-fbc32b5e7520",
+              "fit_score": "d",
+              "interest": 0
+            }
+          ]
+        },
+        "webhookUrl": "https://workflows.waveconnection.com.br/webhook/rd_alfa",
+        "executionMode": "production"
+      }
+    ],
+    "Webhook3": [
+      {
+        "headers": {
+          "host": "workflows.waveconnection.com.br",
+          "content-length": "1967",
+          "accept": "*/*",
+          "content-type": "application/json",
+          "x-b3-sampled": "0",
+          "x-b3-spanid": "2bddd68bfd3609ca",
+          "x-b3-traceid": "00000000000000000f41306920e7746e",
+          "x-datadog-parent-id": "3160918410220931530",
+          "x-datadog-sampling-priority": "0",
+          "x-datadog-trace-id": "1099213012136850542",
+          "x-forwarded-for": "34.42.162.110",
+          "x-forwarded-host": "workflows.waveconnection.com.br",
+          "x-forwarded-port": "443",
+          "x-forwarded-proto": "https",
+          "x-forwarded-server": "719ef0eaba90",
+          "x-real-ip": "34.42.162.110",
+          "accept-encoding": "gzip"
+        },
+        "params": {},
+        "query": {},
+        "body": {
+          "leads": [
+            {
+              "id": "4804771610",
+              "email": "rodolfomolonadv@gmail.com",
+              "phone": null,
+              "name": "",
+              "company": null,
+              "job_title": null,
+              "bio": null,
+              "public_url": "http://app.rdstation.com.br/leads/public/1eb7125c-c1e2-4303-b24b-3a73434c3926",
+              "created_at": "2026-04-29T16:53:14.294-03:00",
+              "opportunity": "false",
+              "number_conversions": "1",
+              "user": null,
+              "first_conversion": {
+                "content": {
+                  "traffic_source": "utm_source=Facebook%20Ads&utm_medium=cpc&utm_campaign=Alfa%20Collection%20-%20%5BH4%5D%20Medley%20Cayowaa%20-%20Formul%C3%A1rio%20Padr%C3%A3o",
+                  "identificador": "Alfa Collection - [H4] Medley Cayowaa - Formulário Padrão",
+                  "facebook_lead_id": "1701713474518436",
+                  "email_lead": "rodolfomolonadv@gmail.com",
+                  "phone_lead": null,
+                  "UF": null
+                },
+                "created_at": "2026-04-29T16:53:14.333-03:00",
+                "cumulative_sum": "1",
+                "source": "Alfa Collection - [H4] Medley Cayowaa - Formulário Padrão",
+                "conversion_origin": {
+                  "source": "Facebook Ads",
+                  "medium": "cpc",
+                  "value": null,
+                  "campaign": "Alfa Collection - [H4] Medley Cayowaa - Formulário Padrão",
+                  "channel": "Paid Search"
+                }
+              },
+              "last_conversion": {
+                "content": {
+                  "traffic_source": "utm_source=Facebook%20Ads&utm_medium=cpc&utm_campaign=Alfa%20Collection%20-%20%5BH4%5D%20Medley%20Cayowaa%20-%20Formul%C3%A1rio%20Padr%C3%A3o",
+                  "identificador": "Alfa Collection - (SANDRA) Corretores I Parceria",
+                  "facebook_lead_id": "1701713474518436",
+                  "email_lead": "rodolfomolonadv@gmail.com",
+                  "phone_lead": null,
+                  "UF": null
+                },
+                "created_at": "2026-04-29T16:53:14.333-03:00",
+                "cumulative_sum": "1",
+                "source": "Alfa Collection - [H4] Medley Cayowaa - Formulário Padrão",
+                "conversion_origin": {
+                  "source": "Facebook Ads",
+                  "medium": "cpc",
+                  "value": null,
+                  "campaign": "Alfa Collection - [H4] Medley Cayowaa - Formulário Padrão",
+                  "channel": "Paid Search"
+                }
+              },
+              "custom_fields": {},
+              "website": null,
+              "personal_phone": null,
+              "mobile_phone": null,
+              "city": null,
+              "state": null,
+              "tags": null,
+              "lead_stage": "Lead",
+              "last_marked_opportunity_date": null,
+              "uuid": "1eb7125c-c1e2-4303-b24b-3a73434c3926",
+              "fit_score": "d",
+              "interest": 0
+            }
+          ]
+        },
+        "webhookUrl": "https://workflows.waveconnection.com.br/webhook/entrada_rd_alfa",
+        "executionMode": "production"
+      }
+    ],
+    "1m1": [
+      {
+        "timestamp": "2026-04-16T15:00:56.005-03:00",
+        "Readable date": "April 16th 2026, 3:00:56 pm",
+        "Readable time": "3:00:56 pm",
+        "Day of week": "Thursday",
+        "Year": "2026",
+        "Month": "April",
+        "Day of month": "16",
+        "Hour": "15",
+        "Minute": "00",
+        "Second": "56",
+        "Timezone": "America/Sao_Paulo (UTC-03:00)"
+      }
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "82e3e1276d8188fcb3ce70e3e1771968096b6f6f0bd30d4711a0d819619c3d9c"
+  }
+}
